@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM POSHAN - JAYASHREE KARMI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #93c5fd 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Add watermark effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><text x="50%" y="50%" font-size="24" fill="rgba(255,255,255,0.03)" text-anchor="middle" dominant-baseline="middle" transform="rotate(-45 100 100)">Government of India</text></svg>');
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #app {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-field {
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 0.75rem;
+            width: 100%;
+            transition: border-color 0.15s ease-in-out;
+        }
+
+        .input-field:focus {
+            border-color: #4f46e5;
+            outline: none;
+        }
+
+        .govt-header {
+            background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+            padding: 3px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 0.75rem;
+        }
+
+        .logo-container {
+            background: white;
+            border-radius: 50%;
+            padding: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .ashoka-chakra {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #000080 0%, #000080 20%, transparent 20%, transparent 100%);
+            border: 3px solid #000080;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .ashoka-chakra::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 0deg, #000080 0deg 7.5deg, transparent 7.5deg 15deg);
+            background-size: 100% 100%;
+            background-repeat: repeat;
+        }
+
+        .main-container {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
+            border-radius: 1rem;
+            margin-top: 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-7xl mx-auto">
+
+        <!-- GOVERNMENT BRANDING HEADER -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <div
+                class="flex items-center justify-between p-4 md:p-6 gap-4 bg-gradient-to-r from-orange-50 via-white to-green-50">
+                <!-- Left: Government of India Emblem -->
+                <div class="flex items-center gap-4 flex-shrink-0">
+                    <div class="logo-container">
+                        <img src="logo.png" alt="Government of India Emblem"
+                            class="w-12 h-12 md:w-16 md:h-16 object-contain" onerror="this.style.display='none'">
+                    </div>
+                    <div class="hidden lg:block">
+                        <h2 class="text-sm font-semibold text-gray-600">Government of India</h2>
+                        <h3 class="text-xs text-gray-500">Ministry of Education</h3>
+                        <h3 class="text-xs text-gray-500">Department of School Education & Literacy</h3>
+                    </div>
+                </div>
+
+                <!-- Right: PM Poshan Logo -->
+                <div class="flex-shrink-0">
+                    <div class="logo-container">
+                        <img src="pmposhan.jpg" alt="PM Poshan Logo" class="w-12 h-12 md:w-16 md:h-16 object-contain"
+                            onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <div class="main-container p-6 shadow-2xl">
+
+            <!-- HEADER + BANNER + CALENDAR IN ONE ROW -->
+            <div class="flex flex-col md:flex-row justify-between items-start mb-8 gap-8">
+
+                <!-- LEFT: School header + banner stacked -->
+                <div class="w-full md:w-2/3 space-y-4">
+                    <!-- School Header -->
+                    <header class="text-center md:text-left">
+                        <h1 class="text-3xl font-bold text-indigo-700 mb-2">KUSHALESWAR HIGH SCHOOL</h1>
+                        <p class="text-gray-600">Estimate your school's daily, weekly, and monthly meal requirements.
+                        </p>
+
+                        <!-- ATTACHMENT LINK FOR THE PDF -->
+                        <a href="uploaded:mdmcost.pdf" target="_blank"
+                            class="inline-flex items-center mt-3 px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-purple-700 bg-purple-100 hover:bg-purple-200 transition duration-150 shadow-sm">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                </path>
+                            </svg>
+                            View Official Cost Revision Order (PDF)
+                        </a>
+                    </header>
+
+                    <!-- BANNER IMAGE CARD -->
+                    <div class="card bg-white rounded-xl overflow-hidden">
+                        <div class="flex">
+                            <div class="w-full">
+                                <img src="banner.png" alt="Children having Mid Day Meal"
+                                    class="w-full h-48 md:h-56 object-cover" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Calendar -->
+                <div id="monthly-calendar-container" class="w-full md:w-1/3 min-w-[280px]">
+                    <div id="monthly-calendar" class="card bg-white p-4 rounded-xl shadow-lg border border-gray-100">
+                        <!-- Calendar will be rendered here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- School Info & General Settings -->
+            <div class="card bg-white p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">School & Planning Parameters</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="schoolName" class="block text-sm font-medium text-gray-700 mb-1">School Name</label>
+                        <input type="text" id="schoolName" value="PMSHRI KUSHALESWAR HIGH SCHOOL, DUNGURIPALI"
+                            class="input-field" placeholder="Enter School Name">
+                    </div>
+                    <div>
+                        <label for="workingDays" class="block text-sm font-medium text-gray-700 mb-1">School Days/Month
+                            (Avg.)</label>
+                        <input type="number" id="workingDays" value="22" min="1" class="input-field"
+                            oninput="calculate()">
+                    </div>
+                    <!-- DAY SELECTOR -->
+                    <div>
+                        <label for="daySelect" class="block text-sm font-medium text-gray-700 mb-1">Select Day for
+                            Calculation</label>
+                        <select id="daySelect" class="input-field bg-white" onchange="calculate()">
+                            <option value="Monday">Monday - Rice, Egg Curry</option>
+                            <option value="Tuesday">Tuesday - Rice, Soya Chunk Curry & Laddoo</option>
+                            <option value="Wednesday">Wednesday - Rice, Egg Curry</option>
+                            <option value="Thursday">Thursday - Rice, Dalma & Laddoo</option>
+                            <option value="Friday">Friday - Rice, Egg Curry</option>
+                            <option value="Saturday">Saturday - Rice, Soya Chunk Curry & Laddoo</option>
+                            <option value="Sunday">Sunday - No Meal Scheduled</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">
+                    *The quantity and calorie values below are based on PM POSHAN scheme norms. High School is included
+                    as an augmented, state-level provision.
+                </p>
+            </div>
+
+            <!-- DAILY MENU CARD & SPECIAL ITEMS -->
+            <div class="card bg-white p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Daily Menu and Special Item
+                    Requirement</h2>
+
+                <!-- Text Outputs (Day, Meal, Laddoo) -->
+                <div id="dailyMenuTextOutput" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="p-3 bg-indigo-50 rounded-lg border border-indigo-200">
+                        <p class="text-sm font-medium text-indigo-700">Selected Day</p>
+                        <p id="output-selected-day" class="text-lg font-bold text-indigo-900"></p>
+                    </div>
+                    <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                        <p class="text-sm font-medium text-green-700">Main Meal</p>
+                        <p id="output-main-meal" class="text-lg font-bold text-green-900"></p>
+                    </div>
+                    <div class="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <p class="text-sm font-medium text-yellow-700">Laddoo Requirement (Total)</p>
+                        <p id="output-laddoo-count" class="text-lg font-bold text-yellow-900">0</p>
+                        <p class="text-xs text-gray-500 mt-1">Laddoo is served on T, Th, Sat.</p>
+                    </div>
+                </div>
+
+                <!-- Image Gallery -->
+                <div id="menu-image-gallery"
+                    class="flex flex-wrap gap-6 justify-center items-center min-h-[100px] p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <!-- Images will be injected here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Nutritional Summary Card -->
+            <div class="card bg-white p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Nutritional Summary (Calorie Target
+                    Per Child)</h2>
+                <div id="nutritional-summary" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Calorie output injected here -->
+                </div>
+            </div>
+
+            <!-- Student Input & Norms Table -->
+            <div class="card bg-white p-6 rounded-xl mb-8 overflow-x-auto">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Student Enrollment & Meal Norms (Per
+                    Child/Day)</h2>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-indigo-50">
+                        <tr>
+                            <th
+                                class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider sticky left-0 bg-indigo-50">
+                                Section</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Students (No.)</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Calorie Target (kcal)</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Food Grains (g)</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Pulses (g)</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Oil/Fat (g)</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Material Cost (Rs.)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="norms-table-body">
+                        <!-- Data rows populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Menu Specific Item Requirements -->
+            <div class="card bg-white p-6 rounded-xl mb-8 overflow-x-auto">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Menu-Specific Item Requirements
+                    (Daily)</h2>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-purple-50">
+                        <tr>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Item</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Total Quantity</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Basis (Per Student)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="menu-item-output-body">
+                        <!-- Menu items injected here -->
+                    </tbody>
+                </table>
+                <p class="text-xs text-gray-500 mt-2">
+                    *Quantities are based on standard one-unit serving (1 Egg, 1 Laddoo) and assumed preparation needs
+                    (15g Soya, 30g Dal for Dalma).
+                </p>
+            </div>
+
+
+            <!-- General Material Requirement Output -->
+            <div class="card bg-white p-6 rounded-xl mb-8 overflow-x-auto">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Aggregate Material Requirements (Per
+                    Day)</h2>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-green-50">
+                        <tr>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Item</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Total Quantity (kg)</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                Cost Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-3 py-2 whitespace-nowrap font-medium text-gray-900">Food Grains (Rice/Wheat)
+                            </td>
+                            <td id="output-rice-qty" class="px-3 py-2 whitespace-nowrap">0 kg</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-gray-500">Provided by GoI*</td>
+                        </tr>
+                        <tr>
+                            <td class="px-3 py-2 whitespace-nowrap font-medium text-gray-900">Pulses (Dal)</td>
+                            <td id="output-dal-qty" class="px-3 py-2 whitespace-nowrap">0 kg</td>
+                            <td id="output-dal-cost" class="px-3 py-2 whitespace-nowrap text-gray-500">Included in
+                                Material Cost</td>
+                        </tr>
+                        <tr>
+                            <td class="px-3 py-2 whitespace-nowrap font-medium text-gray-900">Vegetables</td>
+                            <td id="output-veg-qty" class="px-3 py-2 whitespace-nowrap">0 kg</td>
+                            <td id="output-veg-cost" class="px-3 py-2 whitespace-nowrap text-gray-500">Included in
+                                Material Cost</td>
+                        </tr>
+                        <tr>
+                            <td class="px-3 py-2 whitespace-nowrap font-medium text-gray-900">Oil & Fat</td>
+                            <td id="output-oil-qty" class="px-3 py-2 whitespace-nowrap">0 kg</td>
+                            <td id="output-oil-cost" class="px-3 py-2 whitespace-nowrap text-gray-500">Included in
+                                Material Cost</td>
+                        </tr>
+                        <tr>
+                            <td class="px-3 py-2 whitespace-nowrap font-medium text-gray-900">Fuel & Condiments</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-gray-500">As per need*</td>
+                            <td id="output-fuel-cost" class="px-3 py-2 whitespace-nowrap text-gray-500">Included in
+                                Material Cost</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-xs text-gray-500 mt-2">*Food Grains are provided separately by the Central Government.
+                    Pulses, Vegetables, Oil/Fat, Fuel, and Condiments cost are covered by the Material Cost rate.</p>
+            </div>
+
+            <!-- Cost Calculation Output -->
+            <div class="card bg-white p-6 rounded-xl">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2 flex justify-between items-center">
+                    <span>Total Estimated Cost</span>
+                    <!-- EXPORT BUTTON -->
+                    <button onclick="exportToCSV()"
+                        class="bg-green-600 text-white text-sm font-medium py-1.5 px-3 rounded-lg hover:bg-green-700 transition duration-150 shadow-md">
+                        <svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Export Billing (CSV)
+                    </button>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <!-- Daily Cost -->
+                    <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <p class="text-sm font-medium text-yellow-800">Total Daily Cost</p>
+                        <p id="total-daily-cost" class="text-3xl font-extrabold text-yellow-700 mt-1">₹0.00</p>
+                        <p class="text-xs text-gray-500 mt-2">(For all sections combined)</p>
+                    </div>
+                    <!-- Weekly Cost (5 days) -->
+                    <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <p class="text-sm font-medium text-blue-800">Total Weekly Cost (5 Days)</p>
+                        <p id="total-weekly-cost" class="text-3xl font-extrabold text-blue-700 mt-1">₹0.00</p>
+                        <p class="text-xs text-gray-500 mt-2">(Based on Material Cost)</p>
+                    </div>
+                    <!-- Monthly Cost (22 days) -->
+                    <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                        <p class="text-sm font-medium text-red-800">Total Monthly Cost</p>
+                        <p id="total-monthly-cost" class="text-3xl font-extrabold text-red-700 mt-1">₹0.00</p>
+                        <p class="text-xs text-gray-500 mt-2">(Based on <span id="monthly-days">22</span> working days)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Cost Breakdown per Section (Daily)</h3>
+                    <div id="cost-breakdown" class="space-y-2">
+                        <!-- Breakdown injected here -->
+                    </div>
+                </div>
+            </div>
+        </div> <!-- end main-container -->
+    </div> <!-- end app -->
+
+    <script type="module">
+        // Global Constants for PM POSHAN Norms (Weights in grams, Cost in Rupees)
+        const PM_POSHAN_NORMS = [
+            {
+                id: 'primary',
+                name: 'Primary (I-V)',
+                classes: 'I - V',
+                students: 200, // Default enrollment
+                calorie: 450,
+                foodGrains: 100,
+                pulses: 20,
+                vegetables: 50,
+                oilFat: 5,
+                materialCost: 11.14
+            },
+            {
+                id: 'upperPrimary',
+                name: 'Upper Primary (VI-VIII)',
+                classes: 'VI - VIII',
+                students: 150,
+                calorie: 700,
+                foodGrains: 150,
+                pulses: 30,
+                vegetables: 75,
+                oilFat: 7.5,
+                materialCost: 14.74
+            },
+            {
+                id: 'highSchool',
+                name: 'High School (IX-X)',
+                classes: 'IX - X',
+                students: 100,
+                calorie: 700,
+                foodGrains: 150,
+                pulses: 30,
+                vegetables: 75,
+                oilFat: 7.5,
+                materialCost: 14.74
+            }
+        ];
+
+        // Define the menu structure based on the provided PDF content
+        const weeklyMenu = {
+            "Monday": "Rice, Egg Curry",
+            "Tuesday": "Rice, Soya Chunk Curry",
+            "Wednesday": "Rice, Egg Curry",
+            "Thursday": "Rice, Dalma",
+            "Friday": "Rice, Egg Curry",
+            "Saturday": "Rice, Soya Chunk Curry",
+            "Sunday": "No Meal Scheduled"
+        };
+
+        // Days when the Nutrition rich Laddoo is given
+        const laddooDays = ["Tuesday", "Thursday", "Saturday"];
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+
+        // Image URLs for visual representation
+        const menuImages = {
+            'Egg': 'boiled-egg.jpg',
+            'Soya Chunk': 'soya.jpg',
+            'Laddoo': 'mandia.jpg'
+        };
+
+        // Specific Menu Item Requirements (Per Student)
+        const dailyMenuItems = {
+            "Monday": [{ name: "Eggs", quantity: 1, unit: "unit" }],
+            "Tuesday": [{ name: "Soya Chunks", quantity: 15, unit: "g" }],
+            "Wednesday": [{ name: "Eggs", quantity: 1, unit: "unit" }],
+            "Thursday": [{ name: "Dal for Dalma", quantity: 30, unit: "g" }], // Higher pulse use for Dalma
+            "Friday": [{ name: "Eggs", quantity: 1, unit: "unit" }],
+            "Saturday": [{ name: "Soya Chunks", quantity: 15, unit: "g" }],
+            "Sunday": []
+        };
+
+        // Global variable to store the last calculated results for export
+        let lastCalculatedResults = {};
+
+
+        // --- Core Functions ---
+
+        /**
+         * Renders a simple calendar for the current month, highlighting Laddoo days.
+         */
+        function renderCalendar() {
+            const container = document.getElementById('monthly-calendar');
+            if (!container) return;
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const today = now.getDate();
+
+            const firstDayOfMonth = new Date(year, month, 1);
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const startingDayOfWeek = firstDayOfMonth.getDay(); // 0 (Sun) to 6 (Sat)
+            const monthName = firstDayOfMonth.toLocaleString('en-US', { month: 'long' });
+
+            let calendarHTML = `
+                <h3 class="text-lg font-bold text-gray-800 mb-3 text-center">${monthName} ${year}</h3>
+                <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-gray-600 border-b pb-1 mb-1">
+                    ${dayNames.map(day => `<span class="${day === 'Sun' ? 'text-red-500' : ''}">${day}</span>`).join('')}
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center">
+            `;
+
+            // Empty cells for padding at the start
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                calendarHTML += `<div class="p-1 h-6"></div>`;
+            }
+
+            // Fill days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                const dayOfWeekName = date.toLocaleDateString('en-US', { weekday: 'long' });
+                const isLaddooDay = laddooDays.includes(dayOfWeekName);
+                const isToday = day === today;
+                const isSunday = date.getDay() === 0;
+
+                let classes = 'p-1 h-6 flex items-center justify-center rounded-full text-xs font-medium cursor-default transition duration-100';
+
+                if (isToday) {
+                    classes += ' bg-indigo-600 text-white shadow-md';
+                } else if (isSunday) {
+                    classes += ' text-red-500 bg-red-100';
+                } else if (isLaddooDay) {
+                    classes += ' bg-yellow-300 text-yellow-900 border border-yellow-400 font-bold hover:bg-yellow-400';
+                } else {
+                    classes += ' text-gray-700 hover:bg-gray-100';
+                }
+
+                calendarHTML += `<div class="${classes}" title="${isLaddooDay ? 'Laddoo Day' : 'Normal Meal Day'}">${day}</div>`;
+            }
+
+            calendarHTML += `</div>`;
+
+            // Legend
+            calendarHTML += `
+                <div class="mt-4 pt-3 border-t text-xs space-y-1">
+                    <p class="flex items-center"><span class="w-3 h-3 rounded-full bg-yellow-300 mr-2 border border-yellow-400"></span> - Laddoo Day (T, Th, S)</p>
+                    <p class="flex items-center"><span class="w-3 h-3 rounded-full bg-indigo-600 mr-2"></span> - Today</p>
+                    <p class="flex items-center"><span class="w-3 h-3 rounded-full bg-red-100 mr-2 border border-red-300"></span> - Sunday (No Meal)</p>
+                </div>
+            `;
+
+            container.innerHTML = calendarHTML;
+        }
+
+
+        /**
+         * Initializes the input table with default PM POSHAN norms.
+         */
+        function initializeNormsTable() {
+            const tbody = document.getElementById('norms-table-body');
+            tbody.innerHTML = ''; // Clear existing rows
+
+            PM_POSHAN_NORMS.forEach(norm => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="px-3 py-2 whitespace-nowrap text-sm font-medium text-gray-900 sticky left-0 bg-white">
+                        <div class="font-semibold">${norm.name}</div>
+                        <div class="text-xs text-gray-500">${norm.classes}</div>
+                    </td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm">
+                        <input type="number" id="${norm.id}-students" value="${norm.students}" min="0" class="input-field text-center" oninput="calculate()">
+                    </td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm text-center">
+                        <input type="number" id="${norm.id}-calorie" value="${norm.calorie}" min="0" class="input-field text-center text-red-700 font-semibold" oninput="calculate()">
+                    </td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm">
+                        <input type="number" id="${norm.id}-foodGrains" value="${norm.foodGrains}" min="0" class="input-field text-center bg-gray-50" oninput="calculate()">
+                    </td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm">
+                        <input type="number" id="${norm.id}-pulses" value="${norm.pulses}" min="0" class="input-field text-center bg-gray-50" oninput="calculate()">
+                    </td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm">
+                        <input type="number" id="${norm.id}-oilFat" value="${norm.oilFat}" min="0" class="input-field text-center bg-gray-50" oninput="calculate()">
+                    </td>
+                    <td class="px-3 py-2 whitespace-nowrap text-sm">
+                        <input type="number" id="${norm.id}-materialCost" value="${norm.materialCost.toFixed(2)}" min="0" step="0.01" class="input-field text-center text-indigo-700 font-semibold" oninput="calculate()">
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        /**
+         * Retrieves the current values from the input fields.
+         */
+        function getCurrentInputs() {
+            const inputs = {
+                schoolName: document.getElementById('schoolName').value.trim(),
+                workingDays: parseFloat(document.getElementById('workingDays').value) || 0,
+                selectedDay: document.getElementById('daySelect').value,
+                sections: []
+            };
+
+            PM_POSHAN_NORMS.forEach(norm => {
+                const students = parseFloat(document.getElementById(`${norm.id}-students`).value) || 0;
+                const materialCost = parseFloat(document.getElementById(`${norm.id}-materialCost`).value) || 0;
+                const foodGrains = parseFloat(document.getElementById(`${norm.id}-foodGrains`).value) || 0;
+                const pulses = parseFloat(document.getElementById(`${norm.id}-pulses`).value) || 0;
+                const oilFat = parseFloat(document.getElementById(`${norm.id}-oilFat`).value) || 0;
+                const calorie = parseFloat(document.getElementById(`${norm.id}-calorie`).value) || 0;
+
+                inputs.sections.push({
+                    id: norm.id,
+                    name: norm.name,
+                    classes: norm.classes, // Include classes for display
+                    students,
+                    materialCost,
+                    foodGrains,
+                    pulses,
+                    oilFat,
+                    calorie // Include calorie
+                });
+            });
+
+            return inputs;
+        }
+
+        /**
+         * Calculates all material quantities and costs.
+         */
+        window.calculate = function () {
+            const inputs = getCurrentInputs();
+            let totalDailyCost = 0;
+            let totalFoodGrains_g = 0;
+            let totalPulses_g = 0;
+            let totalOilFat_g = 0;
+            let totalVeg_g = 0;
+            let breakdownHTML = '';
+            let totalStudents = 0;
+            const isSunday = inputs.selectedDay === 'Sunday';
+
+            // 1. Calculate Daily Totals and Breakdown
+            inputs.sections.forEach(section => {
+                const sectionDailyCost = isSunday ? 0 : section.students * section.materialCost;
+                totalDailyCost += sectionDailyCost;
+                totalStudents += section.students;
+
+                if (!isSunday) {
+                    totalFoodGrains_g += section.students * section.foodGrains;
+                    totalPulses_g += section.students * section.pulses;
+                    totalOilFat_g += section.students * section.oilFat;
+                    totalVeg_g += section.students * (section.vegetables || 0);
+                }
+
+                breakdownHTML += `
+                    <div class="flex justify-between border-b pb-1">
+                        <span class="text-gray-600 font-medium">${section.name} (${section.students} Students):</span>
+                        <span class="text-indigo-600 font-bold">₹${sectionDailyCost.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            const selectedDay = inputs.selectedDay;
+            const mainMeal = weeklyMenu[selectedDay];
+            const includesLaddoo = laddooDays.includes(selectedDay);
+
+            const totalLaddoos = (includesLaddoo && !isSunday) ? totalStudents : 0;
+
+            document.getElementById('output-selected-day').textContent = isSunday ? `${selectedDay} (HOLIDAY)` : selectedDay;
+            document.getElementById('output-main-meal').textContent = isSunday ? 'None' : mainMeal;
+            document.getElementById('output-laddoo-count').textContent = totalLaddoos.toLocaleString();
+
+            // Images
+            let imagesToDisplay = [];
+            if (!isSunday) {
+                if (mainMeal.includes("Egg Curry")) {
+                    imagesToDisplay.push({ name: "Egg", src: menuImages.Egg });
+                } else if (mainMeal.includes("Soya Chunk Curry")) {
+                    imagesToDisplay.push({ name: "Soya Chunk", src: menuImages["Soya Chunk"] });
+                }
+                if (includesLaddoo) {
+                    imagesToDisplay.push({ name: "Mandia Laddoo", src: menuImages.Laddoo });
+                }
+            }
+
+            let imageHTML = '';
+            if (imagesToDisplay.length > 0) {
+                imageHTML = imagesToDisplay.map(img => `
+                    <div class="text-center">
+                        <img src="${img.src}" alt="${img.name}" 
+                             class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-white shadow-lg transition duration-300 hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/cccccc/000000?text=Image+Error';"
+                        >
+                        <p class="mt-1 text-xs font-semibold text-gray-700">${img.name}</p>
+                    </div>
+                `).join('');
+            } else {
+                imageHTML = '<p class="text-gray-500 text-sm">No special items or meal planned for this day.</p>';
+            }
+            document.getElementById('menu-image-gallery').innerHTML = imageHTML;
+
+            // 3. Calorie summary
+            let nutritionalSummaryHTML = '';
+            inputs.sections.forEach(section => {
+                const calorieTarget = isSunday ? 0 : section.calorie;
+                nutritionalSummaryHTML += `
+                    <div class="p-3 ${isSunday ? 'bg-gray-100 border-gray-300' : 'bg-red-50 border-red-200'} rounded-lg border">
+                        <p class="text-sm font-medium ${isSunday ? 'text-gray-600' : 'text-red-700'}">${section.name} (${section.classes})</p>
+                        <p class="text-2xl font-extrabold ${isSunday ? 'text-gray-800' : 'text-red-900'}">${calorieTarget.toLocaleString()}</p>
+                        <p class="text-xs text-gray-500 mt-1">kcal per child</p>
+                    </div>
+                `;
+            });
+            document.getElementById('nutritional-summary').innerHTML = nutritionalSummaryHTML;
+
+
+            // 4. Menu items
+            let menuItemHTML = '';
+            const itemsForDay = dailyMenuItems[selectedDay] || [];
+            const calculatedMenuItems = [];
+
+            if (!isSunday) {
+                itemsForDay.forEach(item => {
+                    let totalQuantity = totalStudents * item.quantity;
+                    let displayQuantity = totalQuantity;
+                    let displayUnit = item.unit;
+                    let storageUnit = item.unit;
+
+                    if (item.unit === 'g' && totalQuantity >= 1000) {
+                        displayQuantity = (totalQuantity / 1000).toFixed(2);
+                        storageUnit = 'kg';
+                        displayUnit = 'kg';
+                        totalQuantity = totalQuantity / 1000;
+                    } else if (item.unit === 'unit') {
+                        displayQuantity = totalQuantity.toLocaleString();
+                        displayUnit = 'units';
+                        storageUnit = 'units';
+                        totalQuantity = Math.round(totalQuantity);
+                    } else {
+                        displayQuantity = totalQuantity.toLocaleString();
+                    }
+
+                    calculatedMenuItems.push({
+                        name: item.name,
+                        quantity: totalQuantity,
+                        unit: storageUnit
+                    });
+
+                    menuItemHTML += `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-3 py-2 whitespace-nowrap font-medium text-gray-900">${item.name}</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-purple-600 font-bold">${displayQuantity} ${displayUnit}</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-gray-500">${item.quantity} ${item.unit} / Student</td>
+                        </tr>
+                    `;
+                });
+
+                if (includesLaddoo) {
+                    calculatedMenuItems.push({
+                        name: "Nutrition Rich Laddoos",
+                        quantity: totalLaddoos,
+                        unit: "units"
+                    });
+
+                    menuItemHTML += `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-3 py-2 whitespace-nowrap font-medium text-gray-900">Nutrition Rich Laddoos</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-purple-600 font-bold">${totalLaddoos.toLocaleString()} units</td>
+                            <td class="px-3 py-2 whitespace-nowrap text-gray-500">1 unit / Student</td>
+                        </tr>
+                    `;
+                }
+            } else {
+                menuItemHTML += `<tr><td colspan="3" class="px-3 py-4 text-center text-gray-500">No specific menu items required for Sunday.</td></tr>`;
+            }
+
+            document.getElementById('menu-item-output-body').innerHTML = menuItemHTML;
+
+
+            // 5. Time-based costs
+            const totalWeeklyCost = totalDailyCost * 5;
+            const totalMonthlyCost = totalDailyCost * inputs.workingDays;
+
+            // 6. Aggregate material outputs
+            document.getElementById('output-rice-qty').textContent = `${(totalFoodGrains_g / 1000).toFixed(2)} kg`;
+            document.getElementById('output-dal-qty').textContent = `${(totalPulses_g / 1000).toFixed(2)} kg`;
+            document.getElementById('output-veg-qty').textContent = `${(totalVeg_g / 1000).toFixed(2)} kg`;
+            document.getElementById('output-oil-qty').textContent = `${(totalOilFat_g / 1000).toFixed(2)} kg`;
+
+            // 7. Cost outputs
+            document.getElementById('total-daily-cost').textContent = `₹${totalDailyCost.toFixed(2)}`;
+            document.getElementById('total-weekly-cost').textContent = `₹${totalWeeklyCost.toFixed(2)}`;
+            document.getElementById('total-monthly-cost').textContent = `₹${totalMonthlyCost.toFixed(2)}`;
+            document.getElementById('monthly-days').textContent = inputs.workingDays;
+
+            document.getElementById('cost-breakdown').innerHTML = breakdownHTML;
+
+            if (isSunday) {
+                document.getElementById('cost-breakdown').innerHTML = `<div class="text-center text-gray-500 py-4">No meal cost calculated for Sunday.</div>`;
+            }
+
+            // 8. Store for export
+            lastCalculatedResults = {
+                inputs: inputs,
+                totalDailyCost: totalDailyCost,
+                totalWeeklyCost: totalWeeklyCost,
+                totalMonthlyCost: totalMonthlyCost,
+                totalFoodGrains_g: totalFoodGrains_g,
+                totalPulses_g: totalPulses_g,
+                totalOilFat_g: totalOilFat_g,
+                totalVeg_g: totalVeg_g,
+                totalStudents: totalStudents,
+                totalLaddoos: totalLaddoos,
+                isSunday: isSunday,
+                calculatedMenuItems: calculatedMenuItems,
+            };
+        }
+
+        /**
+         * Exports the current calculation results to a CSV file.
+         */
+        window.exportToCSV = function () {
+            const data = lastCalculatedResults;
+            if (!data || data.totalStudents === undefined || data.totalStudents === 0) {
+                console.error("Please enter student enrollment and run the calculation before exporting.");
+                return;
+            }
+
+            const today = new Date().toLocaleDateString('en-IN');
+            const fileName = `${data.inputs.schoolName.replace(/[^a-z0-9]/gi, '_')}_MDM_Billing_${today}.csv`;
+
+            const escapeCsv = (val) => {
+                if (typeof val === 'number') return val;
+                let str = String(val).replace(/"/g, '""');
+                if (str.includes(',') || str.includes('\n') || str.includes('₹')) {
+                    return `"${str}"`;
+                }
+                return str;
+            };
+
+            let csvContent = "School MDM Billing & Material Requirement Report\n";
+            csvContent += `Report Date,${escapeCsv(today)}\n`;
+            csvContent += `School Name,${escapeCsv(data.inputs.schoolName)}\n`;
+            csvContent += `Average Working Days/Month,${data.inputs.workingDays}\n`;
+            csvContent += `Day Selected for Daily Requirement,${escapeCsv(data.inputs.selectedDay)}\n`;
+            csvContent += `Total Students,${data.totalStudents}\n`;
+            csvContent += "\n";
+
+            // COST SUMMARY
+            csvContent += "COST SUMMARY\n";
+            csvContent += `Metric,Value (INR)\n`;
+            csvContent += `Total Daily Cost,${data.totalDailyCost.toFixed(2)}\n`;
+            csvContent += `Total Weekly Cost (5 Days),${data.totalWeeklyCost.toFixed(2)}\n`;
+            csvContent += `Total Monthly Cost (${data.inputs.workingDays} Days),${data.totalMonthlyCost.toFixed(2)}\n`;
+            csvContent += "\n";
+
+            // SECTION BREAKDOWN & NORMS
+            csvContent += "SECTION WISE DAILY NORMS AND COST BREAKDOWN\n";
+            csvContent += "Section,Students,Daily Cost (INR),Calorie Target (kcal),Food Grains (g),Pulses (g),Vegetables (g),Oil/Fat (g),Material Cost/Child (INR)\n";
+
+            data.inputs.sections.forEach(s => {
+                const dailyCost = s.students * s.materialCost;
+                csvContent += [
+                    escapeCsv(s.name),
+                    s.students,
+                    data.isSunday ? 0.00 : dailyCost.toFixed(2),
+                    data.isSunday ? 0 : s.calorie,
+                    data.isSunday ? 0 : s.foodGrains,
+                    data.isSunday ? 0 : s.pulses,
+                    data.isSunday ? 0 : (s.vegetables || 0),
+                    data.isSunday ? 0 : s.oilFat,
+                    s.materialCost.toFixed(2)
+                ].map(escapeCsv).join(',') + '\n';
+            });
+            csvContent += "\n";
+
+            // AGGREGATE MATERIAL REQUIREMENTS
+            csvContent += "AGGREGATE DAILY RAW MATERIAL REQUIREMENT\n";
+            csvContent += `Item,Total Quantity\n`;
+            csvContent += `Food Grains (Rice/Wheat),${(data.totalFoodGrains_g / 1000).toFixed(2)} kg\n`;
+            csvContent += `Pulses (Dal),${(data.totalPulses_g / 1000).toFixed(2)} kg\n`;
+            csvContent += `Vegetables,${(data.totalVeg_g / 1000).toFixed(2)} kg\n`;
+            csvContent += `Oil & Fat,${(data.totalOilFat_g / 1000).toFixed(2)} kg\n`;
+            csvContent += "\n";
+
+            // MENU-SPECIFIC DAILY REQUIREMENTS
+            if (data.calculatedMenuItems && data.calculatedMenuItems.length > 0) {
+                csvContent += "MENU-SPECIFIC DAILY REQUIREMENTS (BASED ON SELECTED DAY)\n";
+                csvContent += `Item,Total Quantity,Unit\n`;
+                data.calculatedMenuItems.forEach(item => {
+                    const quantity = item.unit === 'units' ? item.quantity.toFixed(0) : item.quantity.toFixed(2);
+                    csvContent += [
+                        escapeCsv(item.name),
+                        quantity,
+                        escapeCsv(item.unit)
+                    ].map(escapeCsv).join(',') + '\n';
+                });
+            } else if (!data.isSunday) {
+                csvContent += "MENU-SPECIFIC DAILY REQUIREMENTS\n";
+                csvContent += "No menu-specific special items required for the meal on the selected day.\n";
+            }
+            csvContent += "\n";
+
+            csvContent += "*Note: Food Grains are provided by GoI. All costs above cover Pulses, Vegetables, Oil/Fat, Fuel, and Condiments based on the material cost rate per child.";
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            if (link.download !== undefined) {
+                const url = URL.createObjectURL(blob);
+                link.setAttribute("href", url);
+                link.setAttribute("download", fileName);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        // --- Initialization ---
+        window.addEventListener('load', () => {
+            initializeNormsTable();
+            renderCalendar();
+            calculate();
+        });
+    </script>
+</body>
+
+</html>
